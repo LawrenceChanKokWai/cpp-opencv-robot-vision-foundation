@@ -41,14 +41,14 @@ int main()
         double area = cv::contourArea(contours[i]);
 
         // Ignore small noisy contours
-        if (area > 1000)
+        if (area > 5000)
         {
             // Create bounding rectangle around contour
             cv::Rect box =
                 cv::boundingRect(contours[i]);
 
-            // Draw bounding box in green
-            cv::rectangle(box_image, box, cv::Scalar(0, 255, 0), 2);
+            // Draw bounding box in red
+            cv::rectangle(box_image, box, cv::Scalar(0, 0, 255), 5);
 
             // Draw label above the box
             cv::putText(
@@ -56,9 +56,9 @@ int main()
                 "Object",
                 cv::Point(box.x, box.y - 10),
                 cv::FONT_HERSHEY_SIMPLEX,
-                0.8,
-                cv::Scalar(0, 255, 0),
-                2
+                2,
+                cv::Scalar(0, 0, 255),
+                5
             );
 
             // Print bounding box information

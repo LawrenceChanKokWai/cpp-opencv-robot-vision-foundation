@@ -40,7 +40,7 @@ int main()
         double area = cv::contourArea(contours[i]);
 
         // ignore small noisy contours
-        if (area > 1000)
+        if (area > 5000)
         {
             // calculate moments of current contour
             cv::Moments moment = cv::moments(contours[i]);
@@ -58,7 +58,7 @@ int main()
                 cv::drawContours(center_image, contours, i, cv::Scalar(0, 255, 0), 2);
 
                 // draw center point in red
-                cv::circle(center_image, cv::Point(center_x, center_y), 6, cv::Scalar(0, 0, 255), -1);
+                cv::circle(center_image, cv::Point(center_x, center_y), 10, cv::Scalar(0, 0, 255), -1);
 
                 // print center coordinate
                 std::cout << "Contour " << i << " center: (" << center_x << ", " << center_y << ")" << std::endl;

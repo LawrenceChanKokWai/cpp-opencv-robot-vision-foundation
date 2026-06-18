@@ -15,8 +15,8 @@ int main()
 
     // create Mask image
     cv::Mat mask;
-    cv::Scalar lower_green(25, 20, 20);
-    cv::Scalar upper_green(95, 255, 255);
+    cv::Scalar lower_green(95, 40, 80);
+    cv::Scalar upper_green(125, 255, 255);
     cv::inRange(hsv_image, lower_green, upper_green, mask);
     std::cout << "Detected pixels: " << cv::countNonZero(mask) << std::endl;
 
@@ -26,13 +26,13 @@ int main()
 
     ImageIO::SaveImage(RESULT_DIR / "14_hsv.png", hsv_image);
     ImageIO::SaveImage(RESULT_DIR / "14_mask.png", mask);
-    ImageIO::SaveImage(RESULT_DIR / "14_detected_green.png", result);
+    ImageIO::SaveImage(RESULT_DIR / "14_detected_blue.png", result);
 
     // Display
     cv::imshow("Original", image);
     cv::imshow("HSV", hsv_image);
     cv::imshow("Mask", mask);
-    cv::imshow("Detected Green", result);
+    cv::imshow("Detected Blue", result);
 
     cv::waitKey(0);
     cv::destroyAllWindows();

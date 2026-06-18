@@ -15,7 +15,8 @@ int main()
     cv::GaussianBlur(gray_image, blurred_image, cv::Size(7, 7), 0);
 
     cv::Mat edge_image;
-    cv::Canny(blurred_image, edge_image, 100, 200);
+    cv::Canny(blurred_image, edge_image, 50, 150);
+    cv::dilate(edge_image, edge_image, cv::Mat(), cv::Point(-1, -1), 1);
 
     ImageIO::SaveImage(RESULT_DIR / "10_edge.png", edge_image);
 
