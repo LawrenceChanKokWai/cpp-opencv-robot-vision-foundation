@@ -1,0 +1,24 @@
+# Build folders
+build/
+*/build/
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Executables
+app
+*.out
+*.exe
+
+# macOS files
+.DS_Store
+
+# VS Code local settings
+.vscode/
+
+# Temporary files
+*.tmp
+*.log
