@@ -1,19 +1,20 @@
 #include <iostream>
 #include <opencv2/opencv.hpp>
 #include "Path.h"
+#include "ImageIO.h"
 
 int main()
 {
-    cv::Mat image = cv::imread((IMAGE_DIR / "robot.jpg").string());
-
+    cv::Mat image = ImageIO::ReadImage(IMAGE_DIR / "robot.jpg");
     if (image.empty())
     {
-        std::cout << "Image Not Found" << std::endl;
         return -1;
     }
 
     cv::Rect roi(100, 100, 300, 300);
     cv::Mat cropped_image = image(roi);
+
+    ImageIO::SaveImage(RESULT_DIR / "04_crop.png", cropped_image);
 
     cv::imshow("Orginal", image);
     cv::imshow("Cropped", cropped_image);

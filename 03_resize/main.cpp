@@ -1,22 +1,23 @@
 #include <iostream>
 #include <opencv2/opencv.hpp>
 #include "Path.h"
+#include "ImageIO.h"
 
 int main()
 {
-    // [Read]
-    cv::Mat image = cv::imread((IMAGE_DIR / "robot.jpg").string());
-
-    // Check
+    // [Read and Check]
+    cv::Mat image = ImageIO::ReadImage(IMAGE_DIR / "robot.jpg");
     if (image.empty())
     {
-        std::cout << "Image Not Found" << std::endl;
         return -1;
     }
     
     // Resize
     cv::Mat resized_image;
     cv::resize(image, resized_image, cv::Size(640, 480));
+
+    // save image
+    ImageIO::SaveImage(RESULT_DIR / "03_resized_image.png", resized_image);
 
     // Display Normal
     cv::imshow("Original Image", image);

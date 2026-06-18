@@ -2,16 +2,12 @@
 #include <opencv2/opencv.hpp>
 #include <vector>
 #include "Path.h"
+#include "ImageIO.h"
 
 int main()
 {
-    // 1. Read image & Check image
-    cv::Mat image = cv::imread((IMAGE_DIR / "robot.jpg").string());
-    if (image.empty())
-    {
-        std::cout << "Image Not Found" << std::endl;
-        return -1;
-    }
+    cv::Mat image = ImageIO::ReadImage(IMAGE_DIR / "robot.jpg");
+    if (image.empty()) { return -1; }
 
     // 2. Convert image to gray
     cv::Mat gray_image;
@@ -42,27 +38,17 @@ int main()
     for (std::size_t i = 0; i < contours.size(); i++)
     {
         // Calculate area of current contour
-        double area =
-            cv::contourArea(
-                contours[i]
-            );
+        double area = cv::contourArea(contours[i]);
 
         // Ignore small noisy contours
         if (area > 1000)
         {
             // Create bounding rectangle around contour
             cv::Rect box =
-                cv::boundingRect(
-                    contours[i]
-                );
+                cv::boundingRect(contours[i]);
 
             // Draw bounding box in green
-            cv::rectangle(
-                box_image,
-                box,
-                cv::Scalar(0, 255, 0),
-                2
-            );
+            cv::rectangle(box_image, box, cv::Scalar(0, 255, 0), 2);
 
             // Draw label above the box
             cv::putText(
@@ -77,40 +63,20 @@ int main()
 
             // Print bounding box information
             std::cout
-                << "Object "
-                << i
-                << " box: x="
-                << box.x
-                << ", y="
-                << box.y
-                << ", width="
-                << box.width
-                << ", height="
-                << box.height
-                << std::endl;
+                << "Object " << i << " box: x=" << box.x << ", y=" << box.y 
+                << ", width=" << box.width << ", height=" << box.height << std::endl;
         }
     }
 
+    ImageIO::SaveImage(RESULT_DIR / "13_bounding_boxes.png", box_image);
+
     // Display images
-    cv::imshow(
-        "Original",
-        image
-    );
-
-    cv::imshow(
-        "Edges",
-        edge_image
-    );
-
-    cv::imshow(
-        "Bounding Boxes",
-        box_image
-    );
+    cv::imshow("Original", image);
+    cv::imshow("Edges", edge_image);
+    cv::imshow("Bounding Boxes", box_image);
 
     cv::waitKey(0);
-
     cv::destroyAllWindows();
-
 
     return 0;
 }

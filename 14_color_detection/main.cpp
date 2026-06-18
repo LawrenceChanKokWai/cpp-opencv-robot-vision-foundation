@@ -1,16 +1,13 @@
 #include <iostream>
 #include <opencv2/opencv.hpp>
 #include "Path.h"
+#include "ImageIO.h"
 
 int main()
 {
     // Read & Check
-    cv::Mat image = cv::imread((IMAGE_DIR / "robot.jpg").string());
-    if (image.empty())
-    {
-        std::cout << "Image not found" << std::endl;
-        return -1;
-    }
+    cv::Mat image = ImageIO::ReadImage(IMAGE_DIR / "robot.jpg");
+    if (image.empty()) { return -1; }
 
     // convert to BGR to HSV
     cv::Mat hsv_image;
@@ -26,6 +23,10 @@ int main()
     // create Result Image
     cv::Mat result;
     cv::bitwise_and(image, image, result, mask);
+
+    ImageIO::SaveImage(RESULT_DIR / "14_hsv.png", hsv_image);
+    ImageIO::SaveImage(RESULT_DIR / "14_mask.png", mask);
+    ImageIO::SaveImage(RESULT_DIR / "14_detected_green.png", result);
 
     // Display
     cv::imshow("Original", image);

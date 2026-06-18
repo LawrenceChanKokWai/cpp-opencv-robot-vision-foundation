@@ -2,16 +2,15 @@
 #include <iostream>
 #include <opencv2/opencv.hpp>
 #include "Path.h"
+#include "ImageIO.h"
 
 using namespace std;
 
 int main()
 {
-    cv::Mat image = cv::imread((IMAGE_DIR / "robot.jpg").string());
-
+    cv::Mat image = ImageIO::ReadImage(IMAGE_DIR / "robot.jpg");
     if (image.empty())
     {
-        cout << "Image not Found" << endl;
         return -1;
     }
 
@@ -23,6 +22,10 @@ int main()
 
     cv::Mat both_flip;
     cv::flip(image, both_flip, -1);
+
+    ImageIO::SaveImage(RESULT_DIR / "05_horizontal_flip.png", horizontal_flip);
+    ImageIO::SaveImage(RESULT_DIR / "05_vertical_flip.png", vertical_flip);
+    ImageIO::SaveImage(RESULT_DIR / "05_both_flip.png", both_flip);
 
     cv::imshow("Orginal", image);
     cv::imshow("Horizontal Flip", horizontal_flip);

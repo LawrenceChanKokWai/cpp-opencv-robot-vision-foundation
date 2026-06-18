@@ -2,16 +2,12 @@
 #include <iostream>
 #include <opencv2/opencv.hpp>
 #include "Path.h"
+#include "ImageIO.h"
 
 int main()
 {
-    cv::Mat image = cv::imread((IMAGE_DIR / "robot.jpg").string());
-
-    if (image.empty())
-    {
-        std::cout << "Image Not Found" << std::endl;
-        return -1;
-    }
+    cv::Mat image = ImageIO::ReadImage(IMAGE_DIR / "robot.jpg");
+    if (image.empty()) { return -1; }
 
     cv::line(
         image,
@@ -46,6 +42,8 @@ int main()
         cv::Scalar(255, 255, 255),
         3
     );
+
+    ImageIO::SaveImage(RESULT_DIR / "07_draw_shape.png", image);
 
     cv::imshow("Drawing", image);
 

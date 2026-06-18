@@ -3,6 +3,7 @@
 #include <opencv2/opencv.hpp>
 #include <vector>
 #include "Path.h"
+#include "ImageIO.h"
 
 const static int testAreaOne = 500;
 const static int testAreaTwo = 1000;
@@ -11,13 +12,8 @@ const static int testAreaFour = 3000;
 
 int main()
 {
-    cv::Mat image = cv::imread((IMAGE_DIR / "robot.jpg").string());
-
-    if (image.empty())
-    {
-        std::cout << "Image Not Found" << std::endl;
-        return -1;
-    }
+    cv::Mat image = ImageIO::ReadImage(IMAGE_DIR / "robot.jpg");
+    if (image.empty()) { return -1; }
 
     // 1. Covert grayscale
     cv::Mat gray_image;
@@ -68,6 +64,8 @@ int main()
     cv::imshow("Original", image);
     cv::imshow("Edges", edge_image);
     cv::imshow("Filtered Contours", contour_image);
+
+    ImageIO::SaveImage(RESULT_DIR / "11B_contour_area.png", contour_image);
 
     cv::waitKey(0);
     cv::destroyAllWindows();

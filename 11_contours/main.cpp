@@ -1,16 +1,12 @@
 #include <iostream>
 #include <opencv2/opencv.hpp>
 #include "Path.h"
+#include "ImageIO.h"
 
 int main()
 {
-    cv::Mat image = cv::imread((IMAGE_DIR / "robot.jpg"));
-
-    if (image.empty())
-    {
-        std::cout << "Image not found" << std::endl;
-        return -1;
-    }
+    cv::Mat image = ImageIO::ReadImage(IMAGE_DIR / "robot.jpg");
+    if (image.empty()) { return -1; }
 
     cv::Mat gray_image;
     cv::cvtColor(image, gray_image, cv::COLOR_BGR2GRAY);
@@ -36,6 +32,8 @@ int main()
 
     cv::Mat contour_image = image.clone();  // Create copy from original image
     cv::drawContours(contour_image, contours, -1, cv::Scalar(0, 255, 0), 2);    // Draw all contours
+
+    ImageIO::SaveImage(RESULT_DIR / "11_contours.png", contour_image);
 
     // Display images
     cv::imshow("Orginal", image);
